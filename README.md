@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # N-Qubit Quantum State Tomography
 
 **Finite-shot Pauli tomography with Qiskit Aer and a transparent NumPy reconstruction.**
@@ -710,3 +711,6 @@ Suggested background and documentation for further study (the derivations above 
 ## Project status
 
 Educational reference implementation. The English comments and docstrings were revised without changing the executable algorithm. Syntax and executable-AST equivalence were checked during documentation revision. The NumPy-only reconstruction routines were also exercised in isolation with synthetic counts for the one-qubit Y eigenstate, a maximally mixed state, a two-qubit complex Bell state, and an unphysical matrix for simplex projection. Full Qiskit/Aer execution was not verified because those dependencies were unavailable in the revision environment; run the commands above locally to validate the circuit pipeline. Dependency versions are not pinned until a working environment is confirmed.
+=======
+# N-Qubit-Quantum-State-Tomography-with-Qiskit
+>>>>>>> 0d90d4a331de9a9b217059a7c2fd0f08824a836a
