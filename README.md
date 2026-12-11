@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # N-Qubit Quantum State Tomography
 
 **Finite-shot Pauli tomography with Qiskit Aer and a transparent NumPy reconstruction.**
@@ -138,23 +137,23 @@ Experts can read the overview and Sections 6–10 directly. New readers are enco
 
 An $N$-qubit pure state is a vector in $(\mathbb C^2)^{\otimes N}\cong\mathbb C^d$:
 
-$$
+```math
 |\psi\rangle=\sum_{k=0}^{d-1}a_k|k\rangle,\qquad d=2^N.
-$$
+```
 
 Born's rule requires the total probability of computational-basis outcomes to be one. Therefore the amplitude vector must satisfy
 
-$$
+```math
 \langle\psi|\psi\rangle=\sum_k |a_k|^2=1.
-$$
+```
 
-For any nonzero vector $a$, set $\psi=a/\|a\|_2$. Then
+For any nonzero vector $a$, set $\psi=a/\Vert a\Vert _2$. Then
 
-$$
-\|\psi\|_2^2=\frac{\sum_k|a_k|^2}{\|a\|_2^2}=1.
-$$
+```math
+\Vert \psi\Vert _2^2=\frac{\sum_k|a_k|^2}{\Vert a\Vert _2^2}=1.
+```
 
-The code first divides real and imaginary components by the largest absolute component $s>0$. This is a numerical precaution: the scaled vector has bounded components, and $(a/s)/\|a/s\|_2=a/\|a\|_2$ in exact arithmetic. Neither normalization changes the relative phases.
+The code first divides real and imaginary components by the largest absolute component $s>0$. This is a numerical precaution: the scaled vector has bounded components, and $(a/s)/\Vert a/s\Vert _2=a/\Vert a\Vert _2$ in exact arithmetic. Neither normalization changes the relative phases.
 
 ```python
 psi = np.asarray(psi, dtype=complex)
@@ -169,11 +168,11 @@ The expression `dimension & (dimension - 1)` checks whether a positive integer h
 
 A pure state has the density operator $\rho=|\psi\rangle\langle\psi|$; a statistical mixture has
 
-$$
+```math
 \rho=\sum_j p_j|\psi_j\rangle\langle\psi_j|,\quad p_j\ge0,\quad\sum_j p_j=1.
-$$
+```
 
-These representations satisfy $\rho=\rho^\dagger$, $\rho\succeq 0$ and $\operatorname{Tr}\rho=1$. The density matrix describes all measurement probabilities: $p(m)=\operatorname{Tr}(\rho\Pi_m)$ for projector $\Pi_m$. Global phase cancels in $|\psi\rangle\langle\psi|$, so tomography cannot identify it. Although the simulator prepares pure input states, the count-only estimator allows mixed density matrices.
+These representations satisfy $\rho=\rho^\dagger$, $\rho\succeq 0$ and $\mathrm{Tr}\rho=1$. The density matrix describes all measurement probabilities: $p(m)=\mathrm{Tr}(\rho\Pi_m)$ for projector $\Pi_m$. Global phase cancels in $|\psi\rangle\langle\psi|$, so tomography cannot identify it. Although the simulator prepares pure input states, the count-only estimator allows mixed density matrices.
 
 ### 2. Tensor products and the Pauli basis
 
@@ -181,21 +180,21 @@ These representations satisfy $\rho=\rho^\dagger$, $\rho\succeq 0$ and $\operato
 
 The single-qubit operators are
 
-$$
+```math
 I=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
 X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
 Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
 Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
-$$
+```
 
 $X,Y,Z$ are Hermitian, square to $I$, and have eigenvalues $\pm1$. The identity represents an unmeasured or marginalized factor, not a fourth physical basis setting.
 
 For composite systems, the Kronecker product is defined by the block matrix $A\otimes B=[A_{ij}B]$. For example, $X\otimes Z$ flips the left qubit and gives a sign according to the right qubit:
 
-$$
+```math
 X\otimes Z=\begin{pmatrix}0&Z\\Z&0\end{pmatrix},\qquad
 (X\otimes Z)|01\rangle=-|11\rangle.
-$$
+```
 
 The code starts with a scalar identity and builds products in the same order as the Pauli string:
 
@@ -209,17 +208,17 @@ for matrix in matrices:
 
 #### Proof: orthogonality and completeness
 
-Direct multiplication gives $\operatorname{Tr}(\sigma_a\sigma_b)=2\delta_{ab}$ for $\sigma_a,\sigma_b\in\{I,X,Y,Z\}$. Define an $N$-qubit Pauli string
+Direct multiplication gives $\mathrm{Tr}(\sigma_a\sigma_b)=2\delta_{ab}$ for $\sigma_a,\sigma_b\in\lbrace I,X,Y,Z\rbrace $. Define an $N$-qubit Pauli string
 
-$$
+```math
 P=\sigma_{a_{N-1}}\otimes\cdots\otimes\sigma_{a_0}.
-$$
+```
 
-Using $(A\otimes B)(C\otimes D)=AC\otimes BD$ and $\operatorname{Tr}(A\otimes B)=\operatorname{Tr}(A)\operatorname{Tr}(B)$,
+Using $(A\otimes B)(C\otimes D)=AC\otimes BD$ and $\mathrm{Tr}(A\otimes B)=\mathrm{Tr}(A)\mathrm{Tr}(B)$,
 
-$$
-\operatorname{Tr}(P^\dagger Q)=\prod_{j=0}^{N-1}\operatorname{Tr}(\sigma_{a_j}\sigma_{b_j})=2^N\delta_{P,Q}.
-$$
+```math
+\mathrm{Tr}(P^\dagger Q)=\prod_{j=0}^{N-1}\mathrm{Tr}(\sigma_{a_j}\sigma_{b_j})=2^N\delta_{P,Q}.
+```
 
 The $4^N=d^2$ mutually orthogonal matrices form a basis for the $d^2$-dimensional complex matrix space. For Hermitian matrices the expansion coefficients are real. This fact is the foundation of linear inversion (Section 7).
 
@@ -229,9 +228,9 @@ The $4^N=d^2$ mutually orthogonal matrices form a basis for the $d^2$-dimensiona
 
 Qiskit's `StatePreparation` synthesizes a state-preparation operation such that
 
-$$
+```math
 U_{\mathrm{prep}}|0\rangle^{\otimes N}=|\psi\rangle
-$$
+```
 
 (up to a physically irrelevant global phase). A unitary extension exists for any normalized vector: extend that vector to an orthonormal basis and place the basis vectors as columns of a unitary matrix.
 
@@ -248,32 +247,32 @@ The code does not implement the synthesis itself. Qiskit decomposes this operati
 
 Standard circuit measurements read in the computational (Z) basis. To measure a different observable, apply a basis rotation $U$ before the Z measurement. For any density matrix $\rho$,
 
-$$
+```math
 \langle Z\rangle_{U\rho U^\dagger}
-=\operatorname{Tr}(U\rho U^\dagger Z)
-=\operatorname{Tr}(\rho U^\dagger ZU).
-$$
+=\mathrm{Tr}(U\rho U^\dagger Z)
+=\mathrm{Tr}(\rho U^\dagger ZU).
+```
 
 Thus the effective observable is $U^\dagger ZU$ (by cyclicity of trace).
 
 Let
 
-$$
+```math
 H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
 S=\begin{pmatrix}1&0\\0&i\end{pmatrix}.
-$$
+```
 
 Direct multiplication yields
 
-$$
+```math
 H^\dagger ZH=X,\qquad SXS^\dagger=Y.
-$$
+```
 
 Consequently for $U=HS^\dagger$,
 
-$$
+```math
 U^\dagger ZU=SHZH S^\dagger=SXS^\dagger=Y.
-$$
+```
 
 | Target observable | Gates in time order | Effective observable |
 | --- | --- | --- |
@@ -299,11 +298,11 @@ There are three choices independently for each qubit. `product("XYZ", repeat=N)`
 
 **Code:** `execute_measurement_circuits`, `simulate_counts`, `validate_counts`.
 
-A single bitstring outcome $b$ in setting $s$ has a probability $p_s(b)=\operatorname{Tr}(\rho\Pi_b^{(s)})$. After $M_s$ independent repetitions, the count vector follows a multinomial distribution under ideal independent sampling. The empirical frequency is
+A single bitstring outcome $b$ in setting $s$ has a probability $p_s(b)=\mathrm{Tr}(\rho\Pi_b^{(s)})$. After $M_s$ independent repetitions, the count vector follows a multinomial distribution under ideal independent sampling. The empirical frequency is
 
-$$
+```math
 \widehat p_s(b)=\frac{n_s(b)}{M_s},\qquad M_s=\sum_b n_s(b).
-$$
+```
 
 The simulator is responsible for sampling. This implementation deliberately does not compute analytical probabilities or call NumPy's random sampler to fabricate counts.
 
@@ -329,21 +328,21 @@ For a Pauli string $P$, choose a compatible setting $s$ by replacing every ident
 
 For every nonidentity factor, bit 0 represents eigenvalue $+1$ and bit 1 represents $-1$. Given a joint result $b=b_{N-1}\dots b_0$, the corresponding eigenvalue of $P$ is
 
-$$
+```math
 v_P(b)=\prod_{j:P_j\ne I}(-1)^{b_j}.
-$$
+```
 
 The identity contributes a factor of one for either outcome. Since $P$ is diagonal in the chosen product measurement basis, $P=\sum_b v_P(b)\Pi_b^{(s)}$. Therefore
 
-$$
-\langle P\rangle=\operatorname{Tr}(\rho P)=\sum_b v_P(b)p_s(b),
-$$
+```math
+\langle P\rangle=\mathrm{Tr}(\rho P)=\sum_b v_P(b)p_s(b),
+```
 
 and the empirical estimator is
 
-$$
+```math
 \boxed{\widehat{\langle P\rangle}=\frac{1}{M_s}\sum_b n_s(b)v_P(b).}
-$$
+```
 
 The bit shift in the code extracts the requested bit from every integer outcome index simultaneously:
 
@@ -375,10 +374,10 @@ This demonstrates why joint outcome parity is necessary: the correlation is nonz
 
 For independent shots, each parity variable $V$ is $\pm1$, with $E[V]=c_P=\langle P\rangle$ and $E[V^2]=1$. Therefore
 
-$$
+```math
 E[\widehat c_P]=c_P,\qquad
-\operatorname{Var}(\widehat c_P)=\frac{1-c_P^2}{M_s}.
-$$
+\mathrm{Var}(\widehat c_P)=\frac{1-c_P^2}{M_s}.
+```
 
 Typical statistical fluctuations scale as $M_s^{-1/2}$. Coefficients computed from the same setting may be correlated. The code does not calculate error bars or a covariance matrix. The identity string has expectation exactly one and is explicitly assigned that value.
 
@@ -390,15 +389,15 @@ Typical statistical fluctuations scale as $M_s^{-1/2}$. Coefficients computed fr
 
 From completeness of the Pauli basis (Section 2), write $\rho=\sum_P a_P P$. Multiply by an arbitrary Pauli string $Q$ and take the trace:
 
-$$
-\operatorname{Tr}(Q\rho)=\sum_P a_P\operatorname{Tr}(QP)=d\,a_Q.
-$$
+```math
+\mathrm{Tr}(Q\rho)=\sum_P a_P\mathrm{Tr}(QP)=d\,a_Q.
+```
 
-Since $\operatorname{Tr}(Q\rho)=\langle Q\rangle$, it follows that
+Since $\mathrm{Tr}(Q\rho)=\langle Q\rangle$, it follows that
 
-$$
-\boxed{\rho=\frac{1}{2^N}\sum_{P\in\{I,X,Y,Z\}^{\otimes N}}\langle P\rangle P.}
-$$
+```math
+\boxed{\rho=\frac{1}{2^N}\sum_{P\in\lbrace I,X,Y,Z\rbrace ^{\otimes N}}\langle P\rangle P.}
+```
 
 Replace exact expectations with estimates to obtain $\widehat\rho_{\mathrm{lin}}$. This is linear inversion, implemented by
 
@@ -409,21 +408,21 @@ for axes in product("IXYZ", repeat=n_qubits):
     rho_linear += coefficient * operator / dimension
 ```
 
-Every Pauli term is Hermitian and the coefficients are real, so the estimate is Hermitian. Nonidentity strings are traceless and $\operatorname{Tr}(I^{\otimes N})=d$, giving trace one. These identities hold in exact arithmetic, up to floating-point rounding in code. The estimator is unbiased under the ideal measurement model because it is a linear function of unbiased expectation estimates.
+Every Pauli term is Hermitian and the coefficients are real, so the estimate is Hermitian. Nonidentity strings are traceless and $\mathrm{Tr}(I^{\otimes N})=d$, giving trace one. These identities hold in exact arithmetic, up to floating-point rounding in code. The estimator is unbiased under the ideal measurement model because it is a linear function of unbiased expectation estimates.
 
 #### One-qubit example: the Bloch representation
 
 For $N=1$ the formula reduces to
 
-$$
+```math
 \rho=\tfrac12(I+xX+yY+zZ)=\frac12\begin{pmatrix}1+z&x-iy\\x+iy&1-z\end{pmatrix}.
-$$
+```
 
 For $|+i\rangle=(|0\rangle+i|1\rangle)/\sqrt2$, ideal measurements give $(x,y,z)=(0,1,0)$. Substitution gives
 
-$$
+```math
 \rho=\frac12\begin{pmatrix}1&-i\\i&1\end{pmatrix}=|+i\rangle\langle+i|.
-$$
+```
 
 This is also a useful test of the Y rotation and the sign of the imaginary off-diagonal entries.
 
@@ -437,50 +436,50 @@ The Bloch matrix has eigenvalues $(1\pm\sqrt{x^2+y^2+z^2})/2$, obtained from $(x
 
 The project solves the convex optimization problem
 
-$$
-\rho_{\mathrm{phys}}=\arg\min_{\sigma\succeq0,\,\operatorname{Tr}\sigma=1}\|\sigma-\widehat\rho_{\mathrm{lin}}\|_F^2,
-$$
+```math
+\rho_{\mathrm{phys}}=\arg\min_{\sigma\succeq0,\,\mathrm{Tr}\sigma=1}\Vert \sigma-\widehat\rho_{\mathrm{lin}}\Vert _F^2,
+```
 
-where $\|A\|_F^2=\operatorname{Tr}(A^\dagger A)$.
+where $\Vert A\Vert _F^2=\mathrm{Tr}(A^\dagger A)$.
 
 **Step 1 — Hermitian symmetrization.** For arbitrary input $A$, write $A=H+K$ with $H=(A+A^\dagger)/2$ Hermitian and $K=(A-A^\dagger)/2$ anti-Hermitian. The real Frobenius inner product between a Hermitian and an anti-Hermitian matrix is zero. Hence for Hermitian $\sigma$,
 
-$$
-\|\sigma-A\|_F^2=\|\sigma-H\|_F^2+\|K\|_F^2.
-$$
+```math
+\Vert \sigma-A\Vert _F^2=\Vert \sigma-H\Vert _F^2+\Vert K\Vert _F^2.
+```
 
 The second term is constant, so it suffices to project $H$.
 
-**Step 2 — diagonalize.** Let $H=V\operatorname{diag}(\lambda)V^\dagger$. Unitary invariance of the Frobenius norm permits working in this eigenbasis. Write $B=V^\dagger\sigma V$. Then
+**Step 2 — diagonalize.** Let $H=V\mathrm{diag}(\lambda)V^\dagger$. Unitary invariance of the Frobenius norm permits working in this eigenbasis. Write $B=V^\dagger\sigma V$. Then
 
-$$
-\|B-\operatorname{diag}(\lambda)\|_F^2=\sum_i(B_{ii}-\lambda_i)^2+\sum_{i\ne j}|B_{ij}|^2.
-$$
+```math
+\Vert B-\mathrm{diag}(\lambda)\Vert _F^2=\sum_i(B_{ii}-\lambda_i)^2+\sum_{i\ne j}|B_{ij}|^2.
+```
 
 If $B$ is PSD with trace one, its diagonal entries are nonnegative and sum to one. Replacing $B$ by its diagonal preserves feasibility and cannot increase the objective. Thus the optimum shares an eigenbasis with $H$ and reduces to the Euclidean simplex problem
 
-$$
+```math
 \min_{\mu_i\ge0,\,\sum_i\mu_i=1}\frac12\sum_i(\mu_i-\lambda_i)^2.
-$$
+```
 
 **Step 3 — solve with the Karush–Kuhn–Tucker conditions.** Introduce the trace multiplier $\tau$ and nonnegativity multipliers $\nu_i\ge0$:
 
-$$
+```math
 \mathcal L=\tfrac12\sum_i(\mu_i-\lambda_i)^2+\tau(\sum_i\mu_i-1)-\sum_i\nu_i\mu_i.
-$$
+```
 
 Stationarity gives $\mu_i-\lambda_i+\tau-\nu_i=0$. Complementary slackness gives $\nu_i\mu_i=0$. If $\mu_i>0$, then $\nu_i=0$ and $\mu_i=\lambda_i-\tau>0$. If $\mu_i=0$, then $\nu_i=\tau-\lambda_i\ge0$. Combining both cases yields
 
-$$
+```math
 \boxed{\mu_i=\max(\lambda_i-\tau,0),\qquad\sum_i\mu_i=1.}
-$$
+```
 
 The strict convexity of the objective ensures a unique solution. For descending eigenvalues $\lambda_{(1)}\ge\dots\ge\lambda_{(d)}$, if the first $k$ remain positive, their sum gives
 
-$$
+```math
 \tau_k=\frac{\sum_{i=1}^{k}\lambda_{(i)}-1}{k},\qquad
-k_* = \max\{k:\lambda_{(k)}>\tau_k\}.
-$$
+k_* = \max\lbrace k:\lambda_{(k)}>\tau_k\rbrace .
+```
 
 To see why this identifies the active set, observe $\tau_{k+1}=(k\tau_k+\lambda_{(k+1)})/(k+1)$. Once $\lambda_{(k+1)}\le\tau_k$, we also have $\lambda_{(k+1)}\le\tau_{k+1}$; all subsequent sorted eigenvalues fail the same condition. The last passing index has precisely the positive shifted eigenvalues.
 
@@ -496,7 +495,7 @@ physical_eigenvalues = np.maximum(eigenvalues - threshold, 0.0)
 return (eigenvectors * physical_eigenvalues) @ eigenvectors.conj().T
 ```
 
-`eigh` returns eigenvectors as columns; broadcasting scales column $i$ by $\mu_i$. The final multiplication implements $V\operatorname{diag}(\mu)V^\dagger$.
+`eigh` returns eigenvectors as columns; broadcasting scales column $i$ by $\mu_i$. The final multiplication implements $V\mathrm{diag}(\mu)V^\dagger$.
 
 For example, if the eigenvalues are $1.1,0.2,-0.3$, the active set has two elements and $\tau=(1.1+0.2-1)/2=0.15$. The projected eigenvalues are $0.95,0.05,0$. Simply clipping negatives and renormalizing would yield approximately $0.846,0.154,0$, which is a different operation and not the Frobenius optimum.
 
@@ -508,21 +507,21 @@ For example, if the eigenvalues are $1.1,0.2,-0.3$, the active set has two eleme
 
 A pure-state approximation can be useful when the preparation is expected to be pure. Find the rank-one projector closest to $\rho_{\mathrm{phys}}$ in Frobenius norm:
 
-$$
-\min_{\langle\phi|\phi\rangle=1}\|\rho_{\mathrm{phys}}-|\phi\rangle\langle\phi|\|_F^2.
-$$
+```math
+\min_{\langle\phi|\phi\rangle=1}\Vert \rho_{\mathrm{phys}}-|\phi\rangle\langle\phi|\Vert _F^2.
+```
 
 Expanding the norm and using idempotency of the projector yields
 
-$$
-\operatorname{Tr}(\rho_{\mathrm{phys}}^2)+1-2\langle\phi|\rho_{\mathrm{phys}}|\phi\rangle.
-$$
+```math
+\mathrm{Tr}(\rho_{\mathrm{phys}}^2)+1-2\langle\phi|\rho_{\mathrm{phys}}|\phi\rangle.
+```
 
 Write $|\phi\rangle=\sum_i c_i|v_i\rangle$ in the eigenbasis of $\rho_{\mathrm{phys}}$. The Rayleigh quotient satisfies
 
-$$
+```math
 \langle\phi|\rho_{\mathrm{phys}}|\phi\rangle=\sum_i |c_i|^2\mu_i\le\mu_{\max}\sum_i|c_i|^2=\mu_{\max}.
-$$
+```
 
 Equality holds for a dominant eigenvector. The optimal projector is unique if the maximum eigenvalue is nondegenerate; otherwise any normalized vector within its eigenspace is optimal. The code compares the largest two eigenvalues using an absolute tolerance of $10^{-12}$ and returns `None` when they are numerically degenerate.
 
@@ -543,22 +542,22 @@ Do not interpret the optional pure-state approximation as evidence that the actu
 
 This project adopts the **squared** fidelity convention
 
-$$
-F(\rho,\sigma)=\left[\operatorname{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\right]^2.
-$$
+```math
+F(\rho,\sigma)=\left[\mathrm{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\right]^2.
+```
 
 For a pure reference $\rho_\psi=|\psi\rangle\langle\psi|$, its square root is itself. Since
 
-$$
+```math
 \rho_\psi\sigma\rho_\psi=\langle\psi|\sigma|\psi\rangle\,\rho_\psi,
-$$
+```
 
 the trace of its positive square root is $\sqrt{\langle\psi|\sigma|\psi\rangle}$. Squaring gives
 
-$$
+```math
 F_{\mathrm{density}}=\langle\psi|\rho_{\mathrm{phys}}|\psi\rangle,\qquad
 F_{\mathrm{pure}}=|\langle\psi|\psi_{\mathrm{est}}\rangle|^2.
-$$
+```
 
 ```python
 rho_true = np.outer(psi, psi.conj())
@@ -711,6 +710,3 @@ Suggested background and documentation for further study (the derivations above 
 ## Project status
 
 Educational reference implementation. The English comments and docstrings were revised without changing the executable algorithm. Syntax and executable-AST equivalence were checked during documentation revision. The NumPy-only reconstruction routines were also exercised in isolation with synthetic counts for the one-qubit Y eigenstate, a maximally mixed state, a two-qubit complex Bell state, and an unphysical matrix for simplex projection. Full Qiskit/Aer execution was not verified because those dependencies were unavailable in the revision environment; run the commands above locally to validate the circuit pipeline. Dependency versions are not pinned until a working environment is confirmed.
-=======
-# N-Qubit-Quantum-State-Tomography-with-Qiskit
->>>>>>> 0d90d4a331de9a9b217059a7c2fd0f08824a836a
